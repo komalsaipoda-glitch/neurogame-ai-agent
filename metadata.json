@@ -1,0 +1,6 @@
+{
+  "name": "NeuroGame",
+  "description": "Autonomous AI NPC Agent Simulation in Minecraft Voxel World with Goal Planning, A* Pathfinding, Crafting Hierarchy, and Perception Telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

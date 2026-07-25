@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  neurogame-head:
+    build: .
+    container_name: neurogame-ray-head
+    command: ray start --head --port=6379 --dashboard-host=0.0.0.0 --block
+    ports:
+      - "8265:8265" # Ray Dashboard
+      - "6379:6379" # Ray Redis GCS
+      - "8000:8000" # Serve API
+    environment:
+      - CUDA_VISIBLE_DEVICES=0,1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  neurogame-worker:
+    build: .
+    depends_on:
+      - neurogame-head
+    command: ray start --address=neurogame-head:6379 --block
+    deploy:
+      replicas: 2
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

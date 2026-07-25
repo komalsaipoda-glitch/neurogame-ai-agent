@@ -1,0 +1,20 @@
+# NeuroGame Core AI Engine Dependencies
+# Python 3.10+ Compatibility
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+gymnasium[all]>=0.28.1
+ray[rllib]>=2.6.0
+hnswlib>=0.7.0
+networkx>=3.1
+numpy>=1.24.0
+scipy>=1.10.0
+pydantic>=2.0.0
+onnx>=1.14.0
+onnxruntime>=1.15.0
+tensorboard>=2.13.0
+prometheus_client>=0.17.0
+pyyaml>=6.0
+tqdm>=4.65.0
+typing-extensions>=4.6.0
+pytest>=7.3.0
